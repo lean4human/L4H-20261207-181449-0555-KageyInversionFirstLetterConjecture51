@@ -24,6 +24,30 @@
           "value": "该公式把 n 个字母的排列首字母均值与 n、n+1 两种规模的逆序计数联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "k=0 gives mean one at every n>0. For n=k the authors make no universal claim.",
+        "correspondence": {
+          "conclusion": "The rational mean equals the stated adjacent-size cardinality ratio.",
+          "correspondence": "The recursor computes strict inversion pairs by their first index. List.ofFn adds one to each zero-based image, headD reads the first letter, and a sum divided by cardinality computes the uniform mean.",
+          "definitions": "M counts permutations of the indicated size with exactly k inversion pairs. Letters are indexed from one.",
+          "hypotheses": "Natural k,n with k<n. Sampling is uniform among permutations in the nonempty inversion fiber.",
+          "reviewer": "site-review-xf2WThRhJqMRoYUt5bQqfz4Er958QEW633eD7PWP7rE",
+          "scope": "This is §5.2 Conjecture 5.1 on inversions, for every k<n.",
+          "source_statement": "For fixed k and n>k, the mean first letter given k inversions equals M(n+1,k)/M(n,k)."
+        },
+        "dependencies": "Pinned Mathlib imports for finite permutations and finite expectation supply words, counting and rational arithmetic. The filter uses decidable equality on natural inversion counts.",
+        "domains": "Finite permutations on Fin n, natural inversion counts and sizes, rational conditional means.",
+        "evidence": {
+          "audit_sha256": "2d905b566eb3d1c92f61ecccf516cfe4830859bba9950bc992b4fb1c07396c90",
+          "owner_pull_request": 1,
+          "proposal_sha256": "bb3bcdfa1993764673d8ba7da1f4ab23080743739104cd16fcc33546b7170d09"
+        },
+        "nonvacuity": "For k<n, (k+1,1,…,k,k+2,…,n) lies in the inversion-k fiber.",
+        "preparer": "site-publication-51fd3ee13c5e2fe4d44d40bf0c4f575268494e7b",
+        "reviewer": "site-review-xf2WThRhJqMRoYUt5bQqfz4Er958QEW633eD7PWP7rE",
+        "source_sha256": "b48fb9b06a618eb7a335f8dbd53dc259260ea589060dadfc5bf04944c01eab6a",
+        "target_digest": "8a48443e7d3594f56315b7077217a125f9aac653188f8fe798bfd206bf23a9c3"
+      },
       "source": {
         "authors": [
           "Peter Kagey"
@@ -34,7 +58,7 @@
         "revision": "51fd3ee13c5e2fe4d44d40bf0c4f575268494e7b",
         "sha256": "b48fb9b06a618eb7a335f8dbd53dc259260ea589060dadfc5bf04944c01eab6a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8a48443e7d3594f56315b7077217a125f9aac653188f8fe798bfd206bf23a9c3"
     }
   }
