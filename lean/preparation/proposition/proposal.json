@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "a uniform random permutation π of {1,…,n}",
+      "id": "permutations",
+      "lean_fragment": "List.ofFn (fun i => (π i).val + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An inversion is a pair of positions i < j with π(i) > π(j).",
+      "id": "inversions",
+      "lean_fragment": "acc + xs.countP (fun y => decide (y < x))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For natural numbers k and n with n > k",
+      "id": "range",
+      "lean_fragment": "∀ k n : ℕ, k < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The expected value of its first letter π(1) equals M(n+1,k)/M(n,k)",
+      "id": "mean-ratio",
+      "lean_fragment": "(M (n + 1) k : ℚ) / (M n k : ℚ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-51fd3ee13c5e2fe4d44d40bf0c4f575268494e7b",
+  "reading": {
+    "en": {
+      "contribution": "The target records the complete inversion-number identity with the strict guard n>k.",
+      "credit": "Peter Kagey stated Conjecture 5.1 in 2021. The first-letter identity has a fixed formal reference.",
+      "motivation": "Relate the mean first letter at one permutation size to inversion counts at successive sizes.",
+      "statement": "For natural numbers k and n with n > k, take a uniform random permutation π of {1,…,n} conditioned on having exactly k inversions. The expected value of its first letter π(1) equals M(n+1,k)/M(n,k), where M(m,k) counts the permutations of {1,…,m} having exactly k inversions.",
+      "title": "Kagey’s Conjecture 5.1 on the expected first letter of a permutation with a fixed inversion number"
+    },
+    "zh": {
+      "contribution": "题面登记了含严格条件 n>k 的完整逆序数恒等式。",
+      "credit": "Peter Kagey 于 2021 年提出猜想 5.1。该首字母恒等式有可核对的固定形式化引文。",
+      "motivation": "比较固定逆序数下的首字母均值与相邻规模的排列计数。",
+      "statement": "设 k、n 为自然数且 n > k。在 {1,…,n} 中所有恰有 k 个逆序对的排列里均匀抽取一个排列 π。它的首字母 π(1) 的期望等于 M(n+1,k)/M(n,k)，其中 M(m,k) 表示 {1,…,m} 中恰有 k 个逆序对的排列个数。",
+      "title": "Kagey 关于固定逆序数的排列首字母期望的猜想 5.1"
+    }
+  },
+  "repository": "lean4human/L4H-20261207-181449-0555-KageyInversionFirstLetterConjecture51",
+  "review_scope": {
+    "boundary_cases": "k=0 gives mean one at every n>0. For n=k the authors make no universal claim.",
+    "correspondence": {
+      "conclusion": "The rational mean equals the stated adjacent-size cardinality ratio.",
+      "correspondence": "The recursor computes strict inversion pairs by their first index. List.ofFn adds one to each zero-based image, headD reads the first letter, and a sum divided by cardinality computes the uniform mean.",
+      "definitions": "M counts permutations of the indicated size with exactly k inversion pairs. Letters are indexed from one.",
+      "hypotheses": "Natural k,n with k<n. Sampling is uniform among permutations in the nonempty inversion fiber.",
+      "reviewer": "site-review-xf2WThRhJqMRoYUt5bQqfz4Er958QEW633eD7PWP7rE",
+      "scope": "This is §5.2 Conjecture 5.1 on inversions, for every k<n.",
+      "source_statement": "For fixed k and n>k, the mean first letter given k inversions equals M(n+1,k)/M(n,k)."
+    },
+    "dependencies": "Pinned Mathlib imports for finite permutations and finite expectation supply words, counting and rational arithmetic. The filter uses decidable equality on natural inversion counts.",
+    "domains": "Finite permutations on Fin n, natural inversion counts and sizes, rational conditional means.",
+    "nonvacuity": "For k<n, (k+1,1,…,k,k+2,…,n) lies in the inversion-k fiber.",
+    "preparer": "site-publication-51fd3ee13c5e2fe4d44d40bf0c4f575268494e7b",
+    "reviewer": "site-review-xf2WThRhJqMRoYUt5bQqfz4Er958QEW633eD7PWP7rE",
+    "source_sha256": "b48fb9b06a618eb7a335f8dbd53dc259260ea589060dadfc5bf04944c01eab6a",
+    "target_digest": "8a48443e7d3594f56315b7077217a125f9aac653188f8fe798bfd206bf23a9c3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Kagey"
+    ],
+    "locator": "arXiv:2112.05281v1, §5.2, Conjecture 5.1, p. 20 (10 December 2021).",
+    "path": "README.md",
+    "prior_credit": "Kagey posed the inversion-number identity as Conjecture 5.1. Its formal reference is the pinned declaration KageyInversionFirstLetter.result.",
+    "revision": "51fd3ee13c5e2fe4d44d40bf0c4f575268494e7b",
+    "sha256": "b48fb9b06a618eb7a335f8dbd53dc259260ea589060dadfc5bf04944c01eab6a"
+  },
+  "source_digest": "b48fb9b06a618eb7a335f8dbd53dc259260ea589060dadfc5bf04944c01eab6a",
+  "sources": {
+    "README.md": {
+      "sha256": "b48fb9b06a618eb7a335f8dbd53dc259260ea589060dadfc5bf04944c01eab6a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.BigOperators.Expect\nimport Mathlib.Data.Fintype.Perm\n\ndef wishpool_target_prop : Prop := (\nlet word (n : ℕ) (π : Equiv.Perm (Fin n)) := List.ofFn (fun i => (π i).val + 1)\nlet inv : List ℕ → ℕ :=\n  List.rec (motive := fun _ => ℕ) 0 (fun x xs acc => acc + xs.countP (fun y => decide (y < x)))\nlet fiber (n k : ℕ) : Finset (Equiv.Perm (Fin n)) := @Finset.filter (Equiv.Perm (Fin n)) (fun π => inv (word n π) = k) (fun π => Nat.decEq (inv (word n π)) k) Finset.univ\nlet M (n k : ℕ) := (fiber n k).card\n∀ k n : ℕ, k < n →\n  (∑ π ∈ fiber n k, ((word n π).headD 0 : ℚ)) / (M n k : ℚ) =\n    (M (n + 1) k : ℚ) / (M n k : ℚ)\n)\n",
+    "state": "preparing",
+    "target_digest": "8a48443e7d3594f56315b7077217a125f9aac653188f8fe798bfd206bf23a9c3"
+  },
+  "target_id": "proposition"
+}
