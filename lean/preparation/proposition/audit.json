@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The guard forces n>0. The default zero for an empty word is never used.",
+      "clause": "permutations",
+      "conclusion": "The first element of the word is the source’s π(1).",
+      "definitions": "The one-line word maps each image value to its successor to obtain exactly the letters 1,…,n.",
+      "dependencies": "Equiv.Perm, Fin and List.ofFn are supplied by Mathlib.",
+      "hypotheses": "The comparison uses uniform finite counting and the target assumes k < n.",
+      "nonvacuity": "For n=1 and k=0 the single permutation has word [1].",
+      "quantifiers": "The finite universal set ranges over all permutations of Fin n, each appearing once.",
+      "scope_and_credit": "Kagey uses ordinary one-line permutations of {1,…,n}.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k=0 the increasing permutation is in the fiber; no distinct entries tie.",
+      "clause": "inversions",
+      "conclusion": "Filtering by inv(word n π)=k gives exactly the source conditioning set.",
+      "definitions": "The empty list contributes zero. Adding the tail count and the number smaller than x counts every inverted pair exactly once.",
+      "dependencies": "List.rec and List.countP implement the inversion count, and Finset.filter selects the fiber.",
+      "hypotheses": "The earlier index is the head position and strict y < x enforces a strict inversion.",
+      "nonvacuity": "The permutation 213 has one inversion and first letter 2.",
+      "quantifiers": "For each successive head x the smaller elements of its remaining tail are counted.",
+      "scope_and_credit": "Conjecture 5.1 explicitly conditions on inversion number.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The range includes k=0, including n=1. The boundary k=n is excluded.",
+      "clause": "range",
+      "conclusion": "The equality is asserted at each admissible pair.",
+      "definitions": "k counts inversions and n counts letters.",
+      "dependencies": "Nat and strict order implement the source parameter domain.",
+      "hypotheses": "The strict bound k<n is necessary in the displayed source statement.",
+      "nonvacuity": "For any admissible k,n, moving k+1 to the front of the increasing word gives exactly k inversions, so the conditioning denominator is positive.",
+      "quantifiers": "All natural k, followed by all natural n greater than k, are quantified.",
+      "scope_and_credit": "The positive-k restriction from the neighboring Conjecture 5.2 is absent in Conjecture 5.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k=0 both counts are one and the mean is one. At n=3,k=1 the two words 132 and 213 give mean 3/2 and M(4,1)/M(3,1)=3/2.",
+      "clause": "mean-ratio",
+      "conclusion": "The rational equality compares the conditional first-letter mean with the ratio at successive sizes n+1 and n in the order printed.",
+      "definitions": "M(m,k) is fiber cardinality at size m. The left side sums the one-based head over that fiber and divides by its cardinality.",
+      "dependencies": "The expression uses Finset.card, a finite sum, Nat-to-rational casts, and rational division.",
+      "hypotheses": "Uniform conditional probability gives equal mass to every permutation in this nonempty fiber.",
+      "nonvacuity": "The front-move witness guarantees M(n,k)>0 under the stated guard.",
+      "quantifiers": "For each allowed k,n the same inversion number k indexes both Mahonian counts.",
+      "scope_and_credit": "Kagey gives this equality in §5.2 Conjecture 5.1. The cited Lean declaration is a formal reference for precisely that equality.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "bb3bcdfa1993764673d8ba7da1f4ab23080743739104cd16fcc33546b7170d09",
+  "repository": "lean4human/L4H-20261207-181449-0555-KageyInversionFirstLetterConjecture51",
+  "reviewer_operation": "site-review-xf2WThRhJqMRoYUt5bQqfz4Er958QEW633eD7PWP7rE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared the frozen English manuscript and target with the versioned HTML of §5.2 Conjecture 5.1 and the original display on PDF p. 20. The clauses cover permutation indexing, strict inversion count, the full parameter range, the sample distribution and the two size-specific counts in the stated ratio.",
+  "source_digest": "b48fb9b06a618eb7a335f8dbd53dc259260ea589060dadfc5bf04944c01eab6a",
+  "target_id": "proposition"
+}
